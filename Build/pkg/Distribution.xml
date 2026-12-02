@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="1">
+  <title>BoduareLabs MIDI-GEN</title>
+  <welcome file="welcome.html"/>
+  <license file="license.txt"/>
+  <background file="background.png" alignment="topleft" scaling="proportional"/>
+  <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+  <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+  <installation-check script="pm_install_check();"/>
+  <script>
+  function pm_install_check() {
+    if(!(system.compareVersions(system.version.ProductVersion,'13.0') &gt;= 0)) {
+      my.result.title = 'macOS non supportato';
+      my.result.message = 'Serve macOS 13 o superiore.';
+      my.result.type = 'Fatal';
+      return false;
+    }
+    return true;
+  }
+  </script>
+  <choices-outline>
+    <line choice="default">
+      <line choice="com.boduarelabs.midigen.app"/>
+    </line>
+  </choices-outline>
+  <choice id="default"/>
+  <choice id="com.boduarelabs.midigen.app" visible="false">
+    <pkg-ref id="com.boduarelabs.midigen.app"/>
+  </choice>
+  <pkg-ref id="com.boduarelabs.midigen.app" version="1.1.0" onConclusion="none">midigen-component.pkg</pkg-ref>
+</installer-gui-script>
