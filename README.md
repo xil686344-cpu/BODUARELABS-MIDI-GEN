@@ -1,6 +1,6 @@
 # BoduareLabs-MIDI-GEN
 
-Generatore MIDI nativo per macOS (SwiftUI + AVFoundation), creato per Ditta BoduareLabs.
+Generatore MIDI nativo per macOS (SwiftUI + AVFoundation), BoduareLabs © .
 
 ## Funzioni v1.2
 - v1.1: accordi + progressioni, 4 stili batteria (Pop/Trap/Techno/BoomBap), swing, humanize, export stems (full/melody/bass/chords/drums)
