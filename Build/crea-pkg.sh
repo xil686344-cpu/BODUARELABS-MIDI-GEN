@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 APP_NAME="BoduareLabs MIDI-GEN"
 BIN="MIDIGEN"
 ID="com.boduarelabs.midigen"
-VERSION="1.2.0"
+VERSION="1.3.0"
 BUILD_DIR=".build-pkg"
 PAYLOAD="$BUILD_DIR/payload"
 
