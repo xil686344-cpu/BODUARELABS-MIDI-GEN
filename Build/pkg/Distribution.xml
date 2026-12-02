@@ -27,5 +27,5 @@
   <choice id="com.boduarelabs.midigen.app" visible="false">
     <pkg-ref id="com.boduarelabs.midigen.app"/>
   </choice>
-  <pkg-ref id="com.boduarelabs.midigen.app" version="1.1.0" onConclusion="none">midigen-component.pkg</pkg-ref>
+  <pkg-ref id="com.boduarelabs.midigen.app" version="1.3.0" onConclusion="none">midigen-component.pkg</pkg-ref>
 </installer-gui-script>
