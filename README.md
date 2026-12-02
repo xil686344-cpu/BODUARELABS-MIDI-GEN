@@ -23,7 +23,8 @@ Generatore MIDI nativo per macOS (SwiftUI + AVFoundation), creato per Ditta Bodu
 - `Sources/MIDIGENApp/MidiPlayer.swift` preview audio
 
 ## Licenza
-Ditta BoduareLabs - uso interno. V1.2.
+MiT
+
 
 
 ## v1.2 - incrocio generi
