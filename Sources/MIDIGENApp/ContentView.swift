@@ -13,12 +13,14 @@ struct ContentView: View {
   @State private var humanize: Double = 0.2
   @State private var seed: UInt64 = UInt64.random(in: 1...UInt64.max)
   @State private var mix: [Genre: Double] = [.pop: 1.0]
+  @State private var prompt: String = "dark trap anthem"
+  @State private var sections: [SectionInfo] = []
   @State private var song: MidiSong?
   @StateObject private var player = MidiPlayer()
-  @State private var status: String = "Seleziona 1 o piu generi, poi Genera."
+  @State private var status: String = "Scrivi un prompt stile Suno oppure tira il dado."
 
   func isOn(_ g: Genre) -> Binding<Bool> {
-    Binding(get: { (mix[g] ?? 0) > 0.01 }, set: { on in if (on) { mix[g] = 0.8 } else { mix[g] = 0 } })
+    Binding(get: { (mix[g] ?? 0) > 0.01 }, set: { if ($0) { mix[g] = 0.8 } else { mix[g] = 0 } })
   }
   func weight(_ g: Genre) -> Binding<Double> {
     Binding(get: { mix[g] ?? 0 }, set: { mix[g] = $0 })
@@ -32,24 +34,33 @@ struct ContentView: View {
       ScrollView {
       VStack(alignment: .leading, spacing: 10) {
         Text("BoduareLabs MIDI-GEN").font(.largeTitle).bold()
-        Text("v1.2 - incrocio generi").foregroundStyle(.secondary)
-        GroupBox("Generi - seleziona e incrocia") {
+        Text("v1.3 Suno-style - struttura + hook + prompt").foregroundStyle(.secondary)
+        GroupBox("Prompt stile Suno") {
+          VStack(alignment: .leading, spacing: 6) {
+            TextField("es. dark trap anthem, lofi chill 80 bpm, techno club 128", text: $prompt)
+              .textFieldStyle(.roundedBorder)
+            HStack {
+              Button("Genera da prompt") { generateSuno() }
+              Button("Dado random") { dice() }.keyboardShortcut("d")
+              Button("Genera mix") { generate() }.keyboardShortcut("r").disabled(activeMix.isEmpty)
+            }
+            Text("Il prompt capisce: generi, dark/happy/chill, slow/fast/128/174, maggiore/minore/blues.").font(.caption).foregroundStyle(.secondary)
+          }.padding(8)
+        }
+        GroupBox("Generi - incrocia selezionando + peso") {
           VStack(alignment: .leading, spacing: 4) {
             ForEach(Genre.allCases) { g in
               HStack {
                 Toggle(g.rawValue, isOn: isOn(g)).frame(width: 130)
                 Slider(value: weight(g), in: 0...1).disabled(!(mix[g] ?? 0 > 0.01))
-                Text(String(format: "%.0f%%", (mix[g] ?? 0)*100)).frame(width: 40).font(.caption)
+                Text(String(format: "%.0f%%", (mix[g] ?? 0)*100)).frame(width: 42).font(.caption)
               }
             }
             HStack {
               Button("Solo Pop") { mix = [.pop: 1.0] }
               Button("Trap x Techno") { mix = [.trap: 0.7, .techno: 0.7] }
               Button("LoFi x Jazz") { mix = [.lofi: 0.8, .jazz: 0.6] }
-              Button("House x Funk") { mix = [.house: 0.7, .funk: 0.7] }
             }.font(.caption)
-            if (activeMix.isEmpty) { Text("Seleziona almeno 1 genere").foregroundColor(.red).font(.caption) }
-            else { Text("Mix: " + activeMix.map { $0.genre.rawValue + " " + String(Int($0.weight*100)) + "%" }.joined(separator: " + ")).font(.caption).foregroundStyle(.secondary) }
           }.padding(8)
         }
         GroupBox("Composizione") {
@@ -84,11 +95,6 @@ struct ContentView: View {
             HStack {
               Text("Human"); Slider(value: $humanize, in: 0...1.0); Text(String(format: "%.2f", humanize)).frame(width: 40)
             }
-            HStack {
-              Button("Genera mix") { generate() }.keyboardShortcut("r").disabled(activeMix.isEmpty)
-              Button("Seed") { seed = UInt64.random(in: 1...UInt64.max); generate() }.disabled(activeMix.isEmpty)
-              Text("\(seed)").font(.caption).foregroundStyle(.secondary).textSelection(.enabled)
-            }
           }.padding(8)
         }
         GroupBox("Output MIDI") {
@@ -106,10 +112,12 @@ struct ContentView: View {
       }
       VStack {
         if let s = song {
-          Text("Piano-roll - \(s.melody.count) mel / \(s.chords.count) acc / \(s.bass.count) basso / \(s.drums.count) batt").font(.headline)
-          Text("Generi usati: " + s.genresUsed.joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
+          Text("Piano-roll - \(s.melody.count) mel / \(s.chords.count) acc / \(s.bass.count) basso").font(.headline)
+          if (!sections.isEmpty) {
+            Text("Struttura: " + sections.map { "\($0.name) \($0.bars)b" }.joined(separator: " - ")).font(.caption).foregroundStyle(.secondary)
+          }
+          Text("Generi: " + s.genresUsed.joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
           PianoRoll(song: s).border(Color.gray.opacity(0.3))
-          Text("Totale \(s.bars) battute @ \(Int(s.bpm)) BPM").font(.caption).foregroundStyle(.secondary)
         } else {
           Spacer(); Text("Nessun MIDI ancora").foregroundStyle(.secondary); Spacer()
         }
@@ -122,16 +130,37 @@ struct ContentView: View {
     guard !g.isEmpty else { status = "Seleziona almeno 1 genere"; return }
     song = generateHybrid(keyRoot: keyRoot, scaleName: scaleName, bars: bars, bpm: bpm,
       density: density, seed: seed, genres: g, chordName: chordName, swing: swing, humanize: humanize)
+    sections = []
     if let s = song {
-      status = "Mix generato (" + s.genresUsed.joined(separator: ", ") + "): " + String(s.melody.count) + " melodia. Play o esporta."
+      status = "Mix generato (" + s.genresUsed.joined(separator: ", ") + "): " + String(s.melody.count) + " note. Play o esporta."
     }
+  }
+
+  func generateSuno() {
+    let res = generateSuno(prompt: prompt, bars: bars, density: density, swing: swing, humanize: humanize, seed: seed)
+    song = res.song; sections = res.sections
+    bpm = res.bpm
+    status = "Suno: '" + prompt + "' -> " + res.song.genresUsed.joined(separator: " + ") + " @ " + String(Int(res.bpm)) + " BPM, " + String(res.sections.count) + " sezioni, hook riusato nel chorus."
+  }
+
+  func dice() {
+    let d = rollDice(bars: bars)
+    keyRoot = d.key; scaleName = d.scale; chordName = d.chord; bpm = d.bpm
+    density = d.density; swing = d.swing; humanize = d.humanize; seed = d.seed
+    var m: [Genre: Double] = [:]
+    for x in d.genres { m[x.genre] = x.weight }
+    mix = m; prompt = ""
+    let res = generateSuno(prompt: "", key: d.key, scale: d.scale, chord: d.chord, bars: d.bars, bpm: d.bpm,
+      density: d.density, swing: d.swing, humanize: d.humanize, genres: d.genres, seed: d.seed)
+    song = res.song; sections = res.sections
+    status = "Dado: " + d.genres.map { $0.genre.rawValue }.joined(separator: " + ") + " @ " + String(Int(d.bpm)) + " BPM, scala " + d.scale + "."
   }
 
   func exportMid() {
     guard let s = song else { return }
     let panel = NSSavePanel()
     panel.allowedContentTypes = [UTType(filenameExtension: "mid")!]
-    panel.nameFieldStringValue = "midigen-mix-\(Int(bpm))bpm.mid"
+    panel.nameFieldStringValue = "midigen-\(Int(bpm))bpm.mid"
     if panel.runModal() == .OK, let url = panel.url {
       do { try writeSMF(s).write(to: url); status = "Salvato: \(url.path)" }
       catch { status = "Errore: \(error.localizedDescription)" }
