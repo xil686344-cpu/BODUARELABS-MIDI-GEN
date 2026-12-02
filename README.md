@@ -1,1 +1,32 @@
 # BoduareLabs-MIDI-GEN
+
+Generatore MIDI nativo per macOS (SwiftUI + AVFoundation), creato per Ditta BoduareLabs.
+
+## Funzioni v1.2
+- v1.1: accordi + progressioni, 4 stili batteria (Pop/Trap/Techno/BoomBap), swing, humanize, export stems (full/melody/bass/chords/drums)
+- Generazione procedurale: melodia + basso + batteria
+- Tonalita, scala, BPM, battute, densita, seed
+- Preview audio live (AVAudioEngine + sampler interno)
+- Export Standard MIDI File (.mid) Formato 1
+- Piano-roll integrato
+
+## Aprire / compilare
+1. Richiede macOS 13+ e Xcode 15+
+2. Apri la cartella in Xcode: File > Open > seleziona `Package.swift`
+3. Seleziona schema `MIDIGEN` > destinazione "My Mac" > Run (Cmd+R)
+4. Per creare l'app .app: Product > Archive, oppure `swift build -c release`
+
+## Struttura
+- `Sources/MIDIGENApp/MIDIGENApp.swift` entry point
+- `Sources/MIDIGENApp/ContentView.swift` UI
+- `Sources/MIDIGENApp/MidiEngine.swift` generazione + scrittura .mid
+- `Sources/MIDIGENApp/MidiPlayer.swift` preview audio
+
+## Licenza
+Ditta BoduareLabs - uso interno. V1.2.
+
+
+## v1.2 - incrocio generi
+- 12 generi: Pop, Trap, Techno, BoomBap, House, DnB, LoFi, Rock, Funk, Jazz Bop, Reggaeton, Dubstep
+- Selezione multipla con pesi %: ogni battuta sceglie un genere in base ai pesi + ghost dal secondario
+- Preset: Solo Pop, Trap x Techno, LoFi x Jazz, House x Funk
