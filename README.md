@@ -1,6 +1,6 @@
 # BoduareLabs-MIDI-GEN
 
-Generatore MIDI nativo per macOS (SwiftUI + AVFoundation), BoduareLabs © .
+Generatore MIDI nativo per macOS (SwiftUI + AVFoundation), creato per Ditta BoduareLabs.
 
 ## Funzioni v1.2
 - v1.1: accordi + progressioni, 4 stili batteria (Pop/Trap/Techno/BoomBap), swing, humanize, export stems (full/melody/bass/chords/drums)
@@ -30,3 +30,9 @@ Ditta BoduareLabs - uso interno. V1.2.
 - 12 generi: Pop, Trap, Techno, BoomBap, House, DnB, LoFi, Rock, Funk, Jazz Bop, Reggaeton, Dubstep
 - Selezione multipla con pesi %: ogni battuta sceglie un genere in base ai pesi + ghost dal secondario
 - Preset: Solo Pop, Trap x Techno, LoFi x Jazz, House x Funk
+
+
+## v1.3 Suno-style
+- Prompt stile Suno (generi, mood, bpm, scala) + bottone Dado random
+- Struttura brano: Intro/Verse/Chorus/Bridge/Outro con energie, fill e crash
+- Hook melodico riusato nei chorus, basso/velocita seguono l'energia
