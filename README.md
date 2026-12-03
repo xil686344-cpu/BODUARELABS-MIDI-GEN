@@ -43,6 +43,7 @@ Native MIDI generator for macOS (SwiftUI + AVFoundation), built for Ditta Boduar
 
 ## v1.3 Suno-style
 - Suno-style prompt (genres, mood, bpm, scale) + random Dice button
+- The prompt understands: genres, mood (dark/happy/chill…), slow/fast/128/174/90, major/minor/blues/dorian, energy (soft/anthem/drop)
 - Song structure: Intro/Verse/Chorus/Bridge/Outro with energies, fills and crashes
 - Melodic hook reused in choruses, bass/velocity follow the energy
 
