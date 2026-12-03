@@ -10,6 +10,12 @@
 
 Générateur MIDI natif pour macOS (SwiftUI + AVFoundation), créé pour Ditta BoduareLabs.
 
+## v1.3 style Suno
+- Prompt style Suno (genres, mood, bpm, gamme) + bouton Dé aléatoire
+- Le prompt comprend : genres, mood (dark/happy/chill…), slow/fast/128/174/90, majeur/mineur/blues/dorien, énergie (soft/anthem/drop)
+- Structure du morceau : Intro/Verse/Chorus/Bridge/Outro avec énergies, fills et crashes
+- Hook mélodique réutilisé dans les chorus, basse/vélocité suivent l'énergie
+
 ## Fonctions v1.2
 - v1.1 : accords + progressions, 4 styles de batterie (Pop/Trap/Techno/BoomBap), swing, humanize, export des stems (full/melody/bass/chords/drums)
 - Génération procédurale : mélodie + basse + batterie
@@ -30,22 +36,14 @@ Générateur MIDI natif pour macOS (SwiftUI + AVFoundation), créé pour Ditta B
 - `Sources/MIDIGENApp/MidiEngine.swift` génération + écriture .mid
 - `Sources/MIDIGENApp/MidiPlayer.swift` aperçu audio
 
-## Licence
-
-**MIT © 2026 BoduareLabs** — texte complet dans [`LICENSE`](LICENSE).
-
-
 ## v1.2 - croisement de genres
 - 12 genres : Pop, Trap, Techno, BoomBap, House, DnB, LoFi, Rock, Funk, Jazz Bop, Reggaeton, Dubstep
 - Sélection multiple avec poids % : chaque mesure choisit un genre selon les poids + ghost du secondaire
 - Presets : Solo Pop, Trap x Techno, LoFi x Jazz, House x Funk
 
+## Licence
 
-## v1.3 style Suno
-- Prompt style Suno (genres, mood, bpm, gamme) + bouton Dé aléatoire
-- Le prompt comprend : genres, mood (dark/happy/chill…), slow/fast/128/174/90, majeur/mineur/blues/dorien, énergie (soft/anthem/drop)
-- Structure du morceau : Intro/Verse/Chorus/Bridge/Outro avec énergies, fills et crashes
-- Hook mélodique réutilisé dans les chorus, basse/vélocité suivent l'énergie
+**MIT © 2026 BoduareLabs** — texte complet dans [`LICENSE`](LICENSE).
 
 
 
