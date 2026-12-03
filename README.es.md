@@ -2,7 +2,7 @@
 
 # BoduareLabs-MIDI-GEN
 
-![MIDI-GEN en acción: géneros, generación procedural y reproducción](docs/demo-midigen.gif)
+![MIDI-GEN en acción: géneros, generación procedural y reproducción](docs/demo-midigen-es.gif)
 
 Generador MIDI nativo para macOS (SwiftUI + AVFoundation). BoduareLabs ©.
 
