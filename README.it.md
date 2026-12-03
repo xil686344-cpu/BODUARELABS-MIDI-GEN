@@ -43,6 +43,7 @@ Generatore MIDI nativo per macOS (SwiftUI + AVFoundation), creato per Ditta Bodu
 
 ## v1.3 Suno-style
 - Prompt stile Suno (generi, mood, bpm, scala) + bottone Dado random
+- Il prompt capisce: generi, mood (dark/happy/chill…), slow/fast/128/174/90, maggiore/minore/blues/dorico, energia (soft/anthem/drop)
 - Struttura brano: Intro/Verse/Chorus/Bridge/Outro con energie, fill e crash
 - Hook melodico riusato nei chorus, basso/velocita seguono l'energia
 
