@@ -6,6 +6,8 @@
 
 *Piano-roll, genres et prompt style Suno — maquette fidèle à l'app SwiftUI.*
 
+![MIDI-GEN en action : genres, génération procédurale et lecture](docs/demo-midigen.gif)
+
 Générateur MIDI natif pour macOS (SwiftUI + AVFoundation), créé pour Ditta BoduareLabs.
 
 ## Fonctions v1.2
