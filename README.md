@@ -10,6 +10,12 @@
 
 Native MIDI generator for macOS (SwiftUI + AVFoundation), built for Ditta BoduareLabs.
 
+## v1.3 Suno-style
+- Suno-style prompt (genres, mood, bpm, scale) + random Dice button
+- The prompt understands: genres, mood (dark/happy/chill…), slow/fast/128/174/90, major/minor/blues/dorian, energy (soft/anthem/drop)
+- Song structure: Intro/Verse/Chorus/Bridge/Outro with energies, fills and crashes
+- Melodic hook reused in choruses, bass/velocity follow the energy
+
 ## v1.2 features
 - v1.1: chords + progressions, 4 drum styles (Pop/Trap/Techno/BoomBap), swing, humanize, stem export (full/melody/bass/chords/drums)
 - Procedural generation: melody + bass + drums
@@ -30,22 +36,14 @@ Native MIDI generator for macOS (SwiftUI + AVFoundation), built for Ditta Boduar
 - `Sources/MIDIGENApp/MidiEngine.swift` generation + .mid writing
 - `Sources/MIDIGENApp/MidiPlayer.swift` audio preview
 
-## License
-
-**MIT © 2026 BoduareLabs** — full text in [`LICENSE`](LICENSE).
-
-
 ## v1.2 - genre crossing
 - 12 genres: Pop, Trap, Techno, BoomBap, House, DnB, LoFi, Rock, Funk, Jazz Bop, Reggaeton, Dubstep
 - Multiple selection with % weights: each bar picks a genre by weight + ghost from the secondary
 - Presets: Solo Pop, Trap x Techno, LoFi x Jazz, House x Funk
 
+## License
 
-## v1.3 Suno-style
-- Suno-style prompt (genres, mood, bpm, scale) + random Dice button
-- The prompt understands: genres, mood (dark/happy/chill…), slow/fast/128/174/90, major/minor/blues/dorian, energy (soft/anthem/drop)
-- Song structure: Intro/Verse/Chorus/Bridge/Outro with energies, fills and crashes
-- Melodic hook reused in choruses, bass/velocity follow the energy
+**MIT © 2026 BoduareLabs** — full text in [`LICENSE`](LICENSE).
 
 
 
