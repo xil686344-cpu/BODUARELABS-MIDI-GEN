@@ -4,7 +4,7 @@
 
 ![MIDI-GEN en action : genres, génération procédurale et lecture](docs/demo-midigen.gif)
 
-Générateur MIDI natif pour macOS (SwiftUI + AVFoundation), créé pour Ditta BoduareLabs.
+Générateur MIDI natif pour macOS (SwiftUI + AVFoundation). BoduareLabs ©.
 
 ## v1.3 style Suno
 - Prompt style Suno (genres, mood, bpm, gamme) + bouton Dé aléatoire
