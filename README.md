@@ -1,39 +1,56 @@
+🇬🇧 **English** · 🇮🇹 [Italiano](README.it.md) · 🇪🇸 [Español](README.es.md) · 🇫🇷 [Français](README.fr.md) · 🇩🇪 [Deutsch](README.de.md)
+
 # BoduareLabs-MIDI-GEN
 
-Generatore MIDI nativo per macOS (SwiftUI + AVFoundation), creato per Ditta BoduareLabs.
+![MIDI-GEN: piano-roll and controls](docs/preview-midi-en.png)
 
-## Funzioni v1.2
-- v1.1: accordi + progressioni, 4 stili batteria (Pop/Trap/Techno/BoomBap), swing, humanize, export stems (full/melody/bass/chords/drums)
-- Generazione procedurale: melodia + basso + batteria
-- Tonalita, scala, BPM, battute, densita, seed
-- Preview audio live (AVAudioEngine + sampler interno)
-- Export Standard MIDI File (.mid) Formato 1
-- Piano-roll integrato
+*Piano-roll, genres and Suno-style prompt — mockup faithful to the SwiftUI app.*
 
-## Aprire / compilare
-1. Richiede macOS 13+ e Xcode 15+
-2. Apri la cartella in Xcode: File > Open > seleziona `Package.swift`
-3. Seleziona schema `MIDIGEN` > destinazione "My Mac" > Run (Cmd+R)
-4. Per creare l'app .app: Product > Archive, oppure `swift build -c release`
+Native MIDI generator for macOS (SwiftUI + AVFoundation), built for Ditta BoduareLabs.
 
-## Struttura
+## v1.2 features
+- v1.1: chords + progressions, 4 drum styles (Pop/Trap/Techno/BoomBap), swing, humanize, stem export (full/melody/bass/chords/drums)
+- Procedural generation: melody + bass + drums
+- Key, scale, BPM, bars, density, seed
+- Live audio preview (AVAudioEngine + built-in sampler)
+- Standard MIDI File export (.mid) Format 1
+- Built-in piano-roll
+
+## Open / build
+1. Requires macOS 13+ and Xcode 15+
+2. Open the folder in Xcode: File > Open > select `Package.swift`
+3. Select the `MIDIGEN` scheme > "My Mac" destination > Run (Cmd+R)
+4. To build the .app: Product > Archive, or `swift build -c release`
+
+## Structure
 - `Sources/MIDIGENApp/MIDIGENApp.swift` entry point
 - `Sources/MIDIGENApp/ContentView.swift` UI
-- `Sources/MIDIGENApp/MidiEngine.swift` generazione + scrittura .mid
-- `Sources/MIDIGENApp/MidiPlayer.swift` preview audio
+- `Sources/MIDIGENApp/MidiEngine.swift` generation + .mid writing
+- `Sources/MIDIGENApp/MidiPlayer.swift` audio preview
 
-## Licenza
-MiT
+## License
+
+**MIT © 2026 BoduareLabs** — full text in [`LICENSE`](LICENSE).
 
 
-
-## v1.2 - incrocio generi
-- 12 generi: Pop, Trap, Techno, BoomBap, House, DnB, LoFi, Rock, Funk, Jazz Bop, Reggaeton, Dubstep
-- Selezione multipla con pesi %: ogni battuta sceglie un genere in base ai pesi + ghost dal secondario
-- Preset: Solo Pop, Trap x Techno, LoFi x Jazz, House x Funk
+## v1.2 - genre crossing
+- 12 genres: Pop, Trap, Techno, BoomBap, House, DnB, LoFi, Rock, Funk, Jazz Bop, Reggaeton, Dubstep
+- Multiple selection with % weights: each bar picks a genre by weight + ghost from the secondary
+- Presets: Solo Pop, Trap x Techno, LoFi x Jazz, House x Funk
 
 
 ## v1.3 Suno-style
-- Prompt stile Suno (generi, mood, bpm, scala) + bottone Dado random
-- Struttura brano: Intro/Verse/Chorus/Bridge/Outro con energie, fill e crash
-- Hook melodico riusato nei chorus, basso/velocita seguono l'energia
+- Suno-style prompt (genres, mood, bpm, scale) + random Dice button
+- Song structure: Intro/Verse/Chorus/Bridge/Outro with energies, fills and crashes
+- Melodic hook reused in choruses, bass/velocity follow the energy
+
+
+
+
+
+
+
+
+
+
+<p align="center">BoduareLabs ©</p>
