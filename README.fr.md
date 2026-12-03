@@ -43,6 +43,7 @@ Générateur MIDI natif pour macOS (SwiftUI + AVFoundation), créé pour Ditta B
 
 ## v1.3 style Suno
 - Prompt style Suno (genres, mood, bpm, gamme) + bouton Dé aléatoire
+- Le prompt comprend : genres, mood (dark/happy/chill…), slow/fast/128/174/90, majeur/mineur/blues/dorien, énergie (soft/anthem/drop)
 - Structure du morceau : Intro/Verse/Chorus/Bridge/Outro avec énergies, fills et crashes
 - Hook mélodique réutilisé dans les chorus, basse/vélocité suivent l'énergie
 
