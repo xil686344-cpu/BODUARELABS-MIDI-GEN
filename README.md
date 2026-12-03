@@ -2,10 +2,6 @@
 
 # BoduareLabs-MIDI-GEN
 
-![MIDI-GEN: piano-roll and controls](docs/preview-midi-en.png)
-
-*Piano-roll, genres and Suno-style prompt — mockup faithful to the SwiftUI app.*
-
 ![MIDI-GEN in action: genres, procedural generation and playback](docs/demo-midigen.gif)
 
 Native MIDI generator for macOS (SwiftUI + AVFoundation), built for Ditta BoduareLabs.
