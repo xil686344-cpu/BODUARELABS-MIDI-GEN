@@ -37,6 +37,15 @@ Nativer MIDI-Generator für macOS (SwiftUI + AVFoundation). BoduareLabs ©.
 - Mehrfachauswahl mit %-Gewichten: Jeder Takt wählt ein Genre nach Gewicht + Ghost aus dem zweiten
 - Presets: Solo Pop, Trap x Techno, LoFi x Jazz, House x Funk
 
+## Monterey auf Mac Pro 2013 (Trashcan): TIPPS und WORKAROUNDS
+
+Gedacht für diesen Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — 6-Kern-Xeon, 64 GB RAM, doppelte AMD FirePro D500 — mit macOS Monterey (12.x)**, dem letzten offiziellen macOS für dieses Gerät. Catalina wird weiterhin unterstützt: unten zusätzliche Hinweise für Monterey.
+
+- **Xcode auf Monterey**: Das neueste installierbare Xcode ist **14.2** (14.3 braucht Ventura). Baut Intel-nativ: Skripte in `Build/` und `scripts/` laufen unverändert.
+- **Erster Start**: Rechtsklick auf die App → Öffnen; dann **Mikrofon** und **Bedienungshilfen** in Systemeinstellungen → Datenschutz & Sicherheit erlauben.
+- **CPU, nicht GPU**: Whisper und lokale Engines laufen auf der 6-Kern-CPU — `tiny/base` fast Echtzeit, größere langsamer, aber mit 64 GB OK.
+- **WORKAROUND Version**: Die moderne UI braucht macOS 13+/Xcode 15, NICHT auf dem Trashcan installierbar → nimm die **Catalina/**-Variante mit Xcode 14.2, oder erzeuge MIDIs per Skript und spiele sie überall ab.
+
 ## Lizenz
 
 **MIT © 2026 BoduareLabs** — vollständiger Text in [`LICENSE`](LICENSE).
