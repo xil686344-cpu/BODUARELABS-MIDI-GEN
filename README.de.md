@@ -10,6 +10,12 @@
 
 Nativer MIDI-Generator für macOS (SwiftUI + AVFoundation), gebaut für Ditta BoduareLabs.
 
+## v1.3 Suno-Stil
+- Suno-Stil-Prompt (Genres, Mood, BPM, Skala) + Zufalls-Würfel-Button
+- Der Prompt versteht: Genres, Mood (dark/happy/chill…), slow/fast/128/174/90, Dur/Moll/Blues/Dorisch, Energie (soft/anthem/drop)
+- Songstruktur: Intro/Verse/Chorus/Bridge/Outro mit Energien, Fills und Crashes
+- Melodischer Hook in den Chorussen wiederverwendet, Bass/Velocity folgen der Energie
+
 ## Funktionen v1.2
 - v1.1: Akkorde + Progressionen, 4 Drum-Stile (Pop/Trap/Techno/BoomBap), Swing, Humanize, Stem-Export (full/melody/bass/chords/drums)
 - Prozedurale Generierung: Melodie + Bass + Drums
@@ -30,22 +36,14 @@ Nativer MIDI-Generator für macOS (SwiftUI + AVFoundation), gebaut für Ditta Bo
 - `Sources/MIDIGENApp/MidiEngine.swift` Generierung + .mid-Schreiben
 - `Sources/MIDIGENApp/MidiPlayer.swift` Audio-Vorschau
 
-## Lizenz
-
-**MIT © 2026 BoduareLabs** — vollständiger Text in [`LICENSE`](LICENSE).
-
-
 ## v1.2 - Genre-Kreuzung
 - 12 Genres: Pop, Trap, Techno, BoomBap, House, DnB, LoFi, Rock, Funk, Jazz Bop, Reggaeton, Dubstep
 - Mehrfachauswahl mit %-Gewichten: Jeder Takt wählt ein Genre nach Gewicht + Ghost aus dem zweiten
 - Presets: Solo Pop, Trap x Techno, LoFi x Jazz, House x Funk
 
+## Lizenz
 
-## v1.3 Suno-Stil
-- Suno-Stil-Prompt (Genres, Mood, BPM, Skala) + Zufalls-Würfel-Button
-- Der Prompt versteht: Genres, Mood (dark/happy/chill…), slow/fast/128/174/90, Dur/Moll/Blues/Dorisch, Energie (soft/anthem/drop)
-- Songstruktur: Intro/Verse/Chorus/Bridge/Outro mit Energien, Fills und Crashes
-- Melodischer Hook in den Chorussen wiederverwendet, Bass/Velocity folgen der Energie
+**MIT © 2026 BoduareLabs** — vollständiger Text in [`LICENSE`](LICENSE).
 
 
 
